@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<SplitPane dividerPositions="0.28" prefHeight="1200.0" prefWidth="1600.0" style="-fx-background-color: #f4f4f4; -fx-padding: 0;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.maswarsztatsamochodowy.Controller.WarsztatController">
+    <items>
+        <VBox spacing="15.0" style="-fx-background-color: #2b2d30;">
+            <children>
+                <VBox alignment="CENTER" spacing="5.0" style="-fx-border-color: transparent transparent #3c3f41 transparent; -fx-border-width: 0 0 1 0; -fx-padding: 0 0 15 0;">
+                    <children>
+                        <Label text="System Obsługi Warsztatu" textFill="#e8e8e8">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Label text="Moduł Doradcy Serwisowego" textFill="#a9b7c6">
+                            <font>
+                                <Font size="12.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </VBox>
+
+                <Label text="AKTYWNE ZLECENIA" textFill="#a9b7c6">
+                    <font>
+                        <Font name="System Bold" size="11.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets left="5.0" />
+                    </VBox.margin>
+                </Label>
+
+                <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#handleNoweZlecenie" prefHeight="52.0" style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-cursor: hand;" text="New Order">
+                    <font>
+                        <Font size="23.0" />
+                    </font>
+                </Button>
+
+                <ListView fx:id="listaZlecen" style="-fx-background-color: #3c3f41; -fx-control-inner-background: #3c3f41; -fx-text-fill: white;" VBox.vgrow="ALWAYS" />
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+        </VBox>
+
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Zlecenia Naprawy">
+                    <content>
+                        <VBox spacing="20.0" style="-fx-background-color: #ffffff;">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0; -fx-border-width: 0 0 1 0; -fx-padding: 15;">
+                                    <children>
+                                        <Label text="KARTA ZLECENIA SERWISOWEGO" textFill="#2c3e50">
+                                            <font>
+                                                <Font name="System Bold" size="18.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+
+                                <VBox spacing="15.0" VBox.vgrow="ALWAYS">
+                                    <padding>
+                                        <Insets bottom="15.0" left="20.0" right="20.0" />
+                                    </padding>
+                                    <children>
+                                        <GridPane hgap="20.0" prefWidth="1109.0" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-background-radius: 5; -fx-border-color: #e0e0e0; -fx-border-radius: 5;" vgap="15.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" />
+                                                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" />
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                                <RowConstraints minHeight="40.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="40.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="40.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="40.0" vgrow="SOMETIMES" />
+                                            </rowConstraints>
+                                            <children>
+                                                <VBox spacing="2.0">
+                                                    <children>
+                                                        <Label text="DANE POJAZDU" textFill="#7f8c8d">
+                                                            <font>
+                                                                <Font name="System Bold" size="11.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label fx:id="labelPojazd" maxWidth="1.7976931348623157E308" text="Wybierz zlecenie z listy..." textFill="#2c3e50" wrapText="true">
+                                                            <font>
+                                                                <Font size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="2.0" GridPane.columnIndex="1">
+                                                    <children>
+                                                        <Label text="WŁAŚCICIEL (KLIENT)" textFill="#7f8c8d">
+                                                            <font>
+                                                                <Font name="System Bold" size="11.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label fx:id="labelKlient" maxWidth="1.7976931348623157E308" text="-" textFill="#2c3e50" wrapText="true">
+                                                            <font>
+                                                                <Font size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="2.0" GridPane.rowIndex="1">
+                                                    <children>
+                                                        <Label text="NUMER REJESTRACYJNY / VIN" textFill="#7f8c8d">
+                                                            <font>
+                                                                <Font name="System Bold" size="11.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label fx:id="labelVin" maxWidth="1.7976931348623157E308" text="- / -" textFill="#2c3e50" wrapText="true">
+                                                            <font>
+                                                                <Font size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="2.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                    <children>
+                                                        <Label text="STATUS / TYP KLIENTA" textFill="#7f8c8d">
+                                                            <font>
+                                                                <Font name="System Bold" size="11.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label fx:id="labelStatus" maxWidth="1.7976931348623157E308" text="-" textFill="#2c3e50" wrapText="true">
+                                                            <font>
+                                                                <Font name="System Bold" size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="2.0" GridPane.rowIndex="3">
+                                                    <children>
+                                                        <Label text="PRZYPISANY MECHANIK" textFill="#7f8c8d">
+                                                            <font>
+                                                                <Font name="System Bold" size="11.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label fx:id="labelMechanik" maxWidth="1.7976931348623157E308" text="Brak przypisanego mechanika" textFill="#2c3e50" wrapText="true">
+                                                            <font>
+                                                                <Font size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+
+                                                <Button fx:id="btnPrzypiszMechanika" disable="true" mnemonicParsing="false" onAction="#handlePrzypiszMechanika" style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-cursor: hand;" text="Przypisz/Zmień Mechanika" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Button>
+                                                <Label fx:id="labelKoszty" text="SZACUNKOWY KOSZT: 0.00 zł" textFill="#e74c3c" GridPane.rowIndex="2">
+                                                    <font>
+                                                        <Font name="System Bold" size="18.0" />
+                                                    </font>
+                                                </Label>
+
+                                                <Button fx:id="btnZmienStatus" disable="true" mnemonicParsing="false" onAction="#handleZmienStatus" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-cursor: hand;" text="Zmień Status Zlecenia" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Button>
+                                            </children>
+                                        </GridPane>
+
+                                        <SplitPane dividerPositions="0.5" orientation="VERTICAL" VBox.vgrow="ALWAYS">
+                                            <items>
+                                                <AnchorPane>
+                                                    <children>
+                                                        <VBox spacing="5.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                                            <children>
+                                                                <GridPane>
+                                                                    <columnConstraints>
+                                                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                                    </columnConstraints>
+                                                                    <rowConstraints>
+                                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                                    </rowConstraints>
+                                                                    <children>
+                                                                        <Label text="Zaplanowane czynności:" textFill="#2c3e50" GridPane.rowIndex="1">
+                                                                            <font>
+                                                                                <Font name="System Bold" size="13.0" />
+                                                                            </font>
+                                                                        </Label>
+                                                                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                                            <children>
+                                                                                <Button fx:id="btnDodajCzynnosc" mnemonicParsing="false" onAction="#handleDodajCzynnosc" prefHeight="25.0" prefWidth="150.0" style="-fx-border-color: #2980b9; -fx-text-fill: #2980b9;" text="Dodaj Czynność" />
+                                                                                <Button fx:id="btnUsunCzynnosc" mnemonicParsing="false" onAction="#handleUsunCzynnosc" prefHeight="25.0" prefWidth="150.0" style="-fx-text-fill: #2980b9; -fx-border-color: #2980b9;" text="Usuń Czynność" />
+                                                                            </children>
+                                                                            <opaqueInsets>
+                                                                                <Insets />
+                                                                            </opaqueInsets>
+                                                                        </HBox>
+                                                                    </children>
+                                                                </GridPane>
+                                                                <ListView fx:id="listaCzynnosci" style="-fx-border-color: #e0e0e0; -fx-border-radius: 3;" VBox.vgrow="ALWAYS" />
+                                                            </children>
+                                                            <padding>
+                                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                                            </padding>
+                                                        </VBox>
+                                                    </children>
+                                                </AnchorPane>
+
+                                                <AnchorPane>
+                                                    <children>
+                                                        <VBox spacing="5.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                                            <children>
+                                                                <GridPane>
+                                                                    <columnConstraints>
+                                                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                                    </columnConstraints>
+                                                                    <rowConstraints>
+                                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                                    </rowConstraints>
+                                                                    <children>
+                                                                        <Label text="Użyte części zamienne:" textFill="#2c3e50" GridPane.rowIndex="1">
+                                                                            <font>
+                                                                                <Font name="System Bold" size="13.0" />
+                                                                            </font>
+                                                                        </Label>
+                                                                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                                            <children>
+                                                                                <Button fx:id="btnDodajCzesc" mnemonicParsing="false" onAction="#handleDodajCzesc" prefHeight="25.0" prefWidth="150.0" style="-fx-text-fill: #2980b9; -fx-border-color: #2980b9;" text="Dodaj Części" />
+                                                                                <Button fx:id="btnUsunCzesc" mnemonicParsing="false" onAction="#handleUsunCzesc" prefHeight="25.0" prefWidth="150.0" style="-fx-text-fill: #2980b9; -fx-border-color: #2980b9;" text="Usuń Część" />
+                                                                            </children>
+                                                                        </HBox>
+                                                                    </children>
+                                                                </GridPane>
+                                                                <ListView fx:id="listaCzesci" style="-fx-border-color: #e0e0e0; -fx-border-radius: 3;" VBox.vgrow="ALWAYS" />
+                                                            </children>
+                                                            <padding>
+                                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                                            </padding>
+                                                        </VBox>
+                                                    </children>
+                                                </AnchorPane>
+                                            </items>
+                                        </SplitPane>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <Tab text="Magazyn Części">
+                    <content>
+                        <AnchorPane style="-fx-background-color: #ffffff;">
+                            <children>
+                                <VBox spacing="10" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+                                    <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="STAN MAGAZYNU" textFill="#2c3e50" />
+                                    <Label text="W tym miejscu pojawi się tabela części..." textFill="#7f8c8d" />
+                                </VBox>
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+
+                <Tab text="Baza Klientów">
+                    <content>
+                        <AnchorPane style="-fx-background-color: #ffffff;">
+                            <children>
+                                <VBox spacing="10" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+                                    <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="ZARZĄDZANIE KLIENTAMI" textFill="#2c3e50" />
+                                    <Label text="W tym miejscu pojawi się lista klientów..." textFill="#7f8c8d" />
+                                </VBox>
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Katalog Usług">
+                    <content>
+                        <AnchorPane style="-fx-background-color: #ffffff;">
+                            <children>
+                                <VBox spacing="10" AnchorPane.topAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.bottomAnchor="20.0">
+                                    <Label text="ZARZĄDZANIE USŁUGAMI WARSZTATU" style="-fx-font-weight: bold; -fx-font-size: 18px;" textFill="#2c3e50"/>
+
+                                    <HBox spacing="10">
+                                        <Button text="Dodaj nową usługę" onAction="#handleDodajDoKatalogu" style="-fx-background-color: #2980b9; -fx-text-fill: white;" />
+                                        <Button text="Zmień cenę usługi" onAction="#handleEdytujKatalog" />
+                                        <Button text="Usuń usługę" onAction="#handleUsunZKatalogu" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+                                    </HBox>
+
+                                    <TableView fx:id="tabelaKatalogu" VBox.vgrow="ALWAYS" style="-fx-border-color: #e0e0e0;">
+                                        <columns>
+                                            <TableColumn fx:id="kolumnaNazwaKatalog" prefWidth="400.0" text="Nazwa czynności" />
+                                            <TableColumn fx:id="kolumnaCzasKatalog" prefWidth="150.0" text="Czas (godziny)" />
+                                            <TableColumn fx:id="kolumnaKosztKatalog" prefWidth="150.0" text="Cena (zł)" />
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+    </items>
+</SplitPane>
